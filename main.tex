@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\title{Sharp compound recalibration rates on balanced atomic output grids}
+\author{Jingkun Zhang\\\small Independent Researcher\\\small ORCID: 0009-0002-5055-2527}
+\date{December 2, 2026 \quad Research note v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li and Yang (2026, Section 6.2, problem 3) ask for the compound minimax rate of monotone probability recalibration when the common output law has finite support. We establish a support-size rate that is sharp in the worst case over laws with \(L\) atoms and for every law with maximal atom mass \(O(1/L)\). The shared-shape term is the smaller of \((mn)^{-2/3}\) and \(L/(mn)\); the local bounded-variation term also has a finite-grid cap. More generally, we give a mass-sensitive upper bound and a lower bound in terms of the reciprocal maximal atom mass. Two laws with the same support size can have minimax risks differing by a polynomial factor, so a uniform two-sided formula in the support size alone is impossible. The exact pointwise rate for every unbalanced atomic law is not claimed.
+\end{abstract}
+\section{Model and theorem}
+We use the fixed-effects model of Li and Yang \cite{ly}. For \(m,n\geq1\), the independent pairs \((P_{ji},Y_{ji})\), \(1\leq j\leq m,\ 1\leq i\leq n\), have a common design law \(\mu\) and conditional Bernoulli means \(g_j(P_{ji})\). Each \(g_j:[0,1]\to[0,1]\) is nondecreasing. The class \(\Theta(\tau,V)\) consists of tuples admitting a shared nondecreasing witness \(g_0\), with
+\[
+ \norm{g_j-g_0}_{\infty}\leq\tau,\qquad
+ \TV(g_j-g_0)\leq V,\qquad
+ 0\leq\tau\leq1,\quad 0\leq V\leq2.
+\]
+Here \(\TV\) of a function is its total variation on the ordered domain; we also use \(\TV\) for total variation distance between probability laws when its arguments are measures. The compound minimax excess Brier risk at a fixed common law is
+\[
+ \mathfrak M(\mu)=\inf_{\widehat g}\sup_{g\in\Theta(\tau,V)}
+ \frac1m\sum_{j=1}^m\E_g\norm{\widehat g_j-g_j}_{L^2(\mu)}^2.
+\]
+We allow the estimator to depend on the support, law and class radii. Lower bounds allow any jointly measurable all-data procedure, including randomization; the stated upper bounds do not assert adaptation to unknown radii or support.
+
+Let \(\mu\) have \(L\geq1\) ordered atoms with positive masses \(p_1,\ldots,p_L\). Write
+\[
+ N=mn,\quad D=\left\lfloor\frac1{\max_l p_l}\right\rfloor,\quad
+ S_t=\sum_{l=1}^L\min\{p_l,1/t\},\quad
+ q=\min\{V^2,(V/n)^{2/3}\}.
+\]
+Define the support-size benchmark, for any integer \(d\geq1\),
+\begin{align*}
+ F(d)={}&\min\{d/N,N^{-2/3}\}+\min\{\tau^2,1/n\}\\
+       &+\min\{\tau^2,q,d/n\},
+\end{align*}
+and the mass-sensitive benchmark
+\[
+ U(\mu)=\min\{S_N,N^{-2/3}\}
+       +\min\{\tau^2,1/n\}+\min\{\tau^2,q,S_n\}.
+\]
+\begin{theorem}\label{main}
+There are universal constants \(c,C>0\) such that, for every such law and all parameters in the stated ranges,
+\begin{equation}\label{sandwich}
+ cF(D)\leq\mathfrak M(\mu)\leq CU(\mu)\leq CF(L).
+\end{equation}
+In particular, if \(\max_l p_l\leq B/L\) for \(B\geq1\), then
+\[
+ (c/(2B))F(L)\leq\mathfrak M(\mu)\leq CF(L).
+\]
+Consequently \(\sup_{\mu:\,|\operatorname{supp}\mu|=L}\mathfrak M(\mu)\) is of order \(F(L)\). The same order holds for a uniform law on any \(L\) distinct ordered points.
+\end{theorem}
+The formula interpolates between finite-dimensional estimation and the non-atomic benchmark in \cite[Thm.\ 3.2]{ly}. Its support-size interpretation is worst case, or balanced design, rather than a pointwise equivalence uniformly over all atom masses.
+
+\section{Upper bound}
+The finite-support rate for ordinary random-design regression is classical \cite{hk}. We first give the specific atomwise calculation for independent, possibly non-identical observations that is needed for pooling in this model.
+
+\paragraph{Atomwise estimation.}
+Suppose \(t\) independent slots have common design \(\mu\) but potentially different Bernoulli regression functions \(f_i\). At an atom of mass \(p\), let \(\bar f=t^{-1}\sum_i f_i\) evaluated at that atom. Estimate it by the average of labels landing at that atom, or \(1/2\) when the count \(K\) is zero. Then \(K\sim\operatorname{Bin}(t,p)\); conditional on \(K>0\), the selected slots are a uniform subset of size \(K\). Conditional on the subset, the variance of the label mean is at most \(1/(4K)\). The variance of the selected mean of the slot probabilities is at most \(1/(4K)\), by the finite-population sampling variance formula (zero if \(t=1\)). The conditional mean given \(K>0\) is \(\bar f\). Thus conditional squared risk is at most \(1/(2K)\) when \(K>0\) and \(1/4\) otherwise, in both cases bounded by \(1/(K+1)\). The binomial identity
+\[
+ \E[(K+1)^{-1}]=\frac{1-(1-p)^{t+1}}{(t+1)p}
+\]
+gives an integrated contribution at most \(\min\{p,1/(t+1)\}\), and total risk at most \(S_t\). This argument does not require knowing the masses.
+
+\paragraph{Reduction to a non-atomic design.}
+Replace each observed atom with an independent uniform draw inside its own ordered subinterval of \([0,1]\), with disjoint subinterval interiors. Replace each regression function and the witness by their step extensions, constant on these subintervals. Choose endpoint values consistently with the order. The new design is non-atomic, preserves the discrete loss under step extensions, and preserves the sup-norm and variation restrictions on differences of those extensions. In particular the class of admissible tuples is not enlarged in the discrete evaluation problem. The original pooled and local risk lemmas \cite[Lemmas B.4 and B.5]{ly} apply to the augmented data. Average any fitted function over the within-atom evaluation draw and clip its values to \([0,1]\); Jensen's inequality gives a discrete risk no larger than the augmented risk. Independent training randomization can also be averaged out if a non-randomized estimator is desired.
+
+\paragraph{Pooling and correcting.}
+For \(m\geq2\), use the other \(m-1\) questions for a pilot \(h_j\) estimating their average map \(\bar g^{(-j)}\). Choose the better guaranteed bound of atomwise averaging and the jittered isotonic procedure of \cite[Lemma B.4]{ly}. Write \(A=\min\{S_N,N^{-2/3}\}\). Because \(t=(m-1)n\geq N/2\), \(S_t\leq2S_N\) and \(t^{-2/3}\leq2^{2/3}N^{-2/3}\). The pilot satisfies
+\[
+ \E\norm{h_j-\bar g^{(-j)}}^2\leq C_0 A.
+\]
+We can take the pilot to be constant on each augmented cell and bounded in \([0,1]\). The true difference \(d_j=g_j-\bar g^{(-j)}\) has sup-norm at most \(\min(1,2\tau)\) and variation at most \(\min(2,2V)\), as a difference of two nondecreasing bounded maps.
+
+Conditional on the pilot, apply the jittered local least-squares correction lemma \cite[Lemma B.5]{ly} to the \(n\) independent labels of question \(j\), with offset \(h_j\) and those difference-class radii. Its approximation term is bounded by
+\[
+ \norm{g_j-h_j-d_j}^2=\norm{\bar g^{(-j)}-h_j}^2.
+\]
+The lemma's statistical term is at most a universal constant times \(\min\{\tau^2,1/n+q\}\); clipping and averaging over cells cannot increase risk. After removing conditioning we obtain per-question risk at most \(C_1[A+\min(\tau^2,1/n+q)]\). Independently, estimating the target map directly by its own atomwise means has risk at most \(S_n\). Select the better guaranteed bound (an oracle choice using the model parameters, not the target values), to obtain at most
+\[
+ C_2[A+\min\{\tau^2,1/n+q,S_n\}].
+\]
+Since \(S_n\geq1/n\), the minimum here is at most
+\(\min(\tau^2,1/n)+\min(\tau^2,q,S_n)\). In fact the sum is at most twice that minimum as well, by separating the cases \(\tau^2\leq1/n\) and \(\tau^2>1/n\). For \(m=1\), direct atomwise or jittered isotonic estimation already gives \(C_0 A\). Averaging the per-question bounds proves the upper half of \eqref{sandwich}, since \(S_t\leq L/t\).
+
+\section{Lower bound}
+We construct three separate finite hypercubes and combine their lower bounds. The testing argument is of the Assouad type, as in the source's continuous-design proof \cite[Appendix B.1]{ly}, but uses discrete ordered mass blocks.
+
+\paragraph{Ordered mass blocks.}
+Let \(1\leq k\leq D\). Assign atom \(l\) to block index
+\[
+ \left\lfloor k\sum_{u<l}p_u\right\rfloor\in\{0,\ldots,k-1\}.
+\]
+The indices are ordered, start at zero, end at \(k-1\), and increase by at most one, since \(p_l\leq1/k\). Thus every block is nonempty. A block begins at cumulative mass at least \(i/k\) and ends at cumulative mass at most \((i+1)/k+\max_l p_l\). Each block mass \(w_i\) is therefore at most \(2/k\), and the masses sum to one.
+
+\paragraph{Testing a single bit.}
+On block \(i\), \(0\leq i<k\), use baseline \(b_i=1/2+(2i-k+1)h\) and regression mean \(b_i+\sigma_i h\), \(\sigma_i\in\{-1,1\}\). If \(kh\leq1/4\), these are nondecreasing in block order and in \([1/4,3/4]\). Extend to the full domain by constant plateaus in order. The sup-distance from the baseline is \(h\) and the variation of the deviation is at most \(2kh\). For adjacent hypercube vertices differing on one bit, an affected slot has Kullback--Leibler divergence at most
+\[
+ \frac{4h^2w_i}{(1/4)(3/4)}
+ =\frac{64}{3}w_i h^2,
+\]
+using the Bernoulli chi-square upper bound on KL. The feature law is identical at both vertices. If \(t\) slots are affected and \(h\leq\sqrt{k/t}/32\), the full-data KL is at most \(1/24\); Pinsker's inequality gives total variation distance less than \(1/4\).
+
+Classify each estimated bit by whether its block-average fitted value exceeds the corresponding baseline. By Jensen, on a wrong bit the squared loss on that block is at least \(h^2w_i\); either convention at a tie works. Averaging uniformly over sign vectors, pair the vertices differing only at that bit. The average error probability is at least \((1-\TV)/2\geq3/8\), even for arbitrary procedures using all questions. Summing the contributions over the relevant bits produces a risk lower bound at least \(3h^2/8\). For bits shared across questions, first average the estimated maps over questions (which can only reduce squared error when the truth is shared). For independent bits per question, sum over its own blocks and then divide by \(m\). Both uses give the same lower bound because the block masses sum to one.
+
+\paragraph{Shared shape.}
+Choose \(k=\min\{D,\lfloor N^{1/3}\rfloor\}\) and \(h=\sqrt{k/N}/32\). Then \(kh\leq1/32\), and all questions have the same sign vector and common map, so the class contains these tuples for every \(\tau,V\). Here \(t=N\). The above testing bound is a constant times \(k/N\), at least a constant times \(\min(D/N,N^{-2/3})\), since the floor is at least half its argument.
+
+\paragraph{Task offsets.}
+Take one independent sign per question, with constant witness \(1/2\) and \(h=\min\{\tau,n^{-1/2}\}/32\). If \(h=0\), this lower bound is trivial. Otherwise the variation is zero, \(t=n\), and the bound gives a constant times \(\min\{\tau^2,1/n\}\).
+
+\paragraph{Local variation.}
+When \(V=0\) or \(\tau=0\), the target term is zero. Otherwise let
+\[
+ T=(nV^2)^{1/3},\qquad
+ k=\min\{D,\max(1,\lfloor T\rfloor)\},\qquad
+ h=\frac1{32}\min\{\tau,V/k,\sqrt{k/n}\}.
+\]
+Use the baseline above as the common witness and independent sign vectors for every question. Since \(2kh\leq V\) and \(kh\leq2/32\), these tuples are in the class. Each bit affects only one question, \(t=n\). If \(T<1\), then \(k=1\) and \(V^2<1/n\), so \(h^2=32^{-2}\min(\tau^2,V^2)\). If \(T\geq1\), then \(k\leq T\) and \(k\geq\min(D,T)/2\), so \(V^2/k^2\geq(V/n)^{2/3}\) and \(k/n\geq\min(D/n,(V/n)^{2/3})/2\). In both cases
+\[
+ h^2\geq\frac{1}{2\cdot32^2}\min\{\tau^2,q,D/n\}.
+\]
+The testing bound proves the third term. The maximum of the three separate minimax lower bounds is at least one third of their sum. This proves the left half of \eqref{sandwich}. If the largest mass is at most \(B/L\), then \(D\geq L/(2B)\), and each term of \(F(D)\) is at least \(1/(2B)\) times its counterpart in \(F(L)\). The balanced and worst-case conclusions follow.
+
+\section{Why the support size is not sufficient}
+Consider \(\tau=V=0\), so that all tasks share a monotone \(g\), and take \(L=\lceil N^{1/3}\rceil\), \(N\geq2\). On a uniform law over \(L\) distinct points the theorem gives minimax risk of order \(N^{-2/3}\). On precisely the same ordered support, instead put mass \(1-N^{-2}\) on its first point and distribute the remaining \(N^{-2}\) equally on the others. All masses are positive. The pooled constant label mean estimates \(\mu(g)\); its integrated squared risk is
+\[
+ \operatorname{Var}(\bar Y)+\operatorname{Var}_{\mu}(g)
+ \leq \frac{1}{4N}+N^{-2},
+\]
+since the labels are iid marginal Bernoulli and the constant \(g\) evaluated at the dominant atom has squared approximation error at most \(N^{-2}\). The shared constant two-point submodel gives a matching lower order \(1/N\), also implied by \(F(D)\geq1/N\). Thus the ratio between the two minimax risks grows as \(N^{1/3}\) even with identical support coordinates. No rate depending on \((m,n,L,\tau,V)\) alone can be uniformly comparable to each individual law's minimax risk with universal constants.
+
+\section{Scope and reproducibility}
+This result addresses the support-size worst-case interpretation of \cite[Section 6.2, problem 3]{ly} and proves the rate for balanced finite designs. It also identifies why a universal pointwise support-size formula cannot hold. The mass-sensitive bounds need not match for all skewed designs; their exact law-specific rate and adaptation to unknown radii and support remain open here. The classical finite-support estimation result \cite{hk}, the non-atomic risk lemmas and Assouad construction strategy of \cite{ly} are credited. The contribution is their finite-grid compound-rate combination, the ordered mass-block lower bound and the support-size distinction.
+
+The accompanying Python script checks finite non-identical-slot atomwise risks, staircase constraints, neighboring chi-square bounds, unequal-mass partitions and rate algebra. These checks are corroborative; the theorem follows from the analytical proof. No claim of external peer review, worldwide priority, or validation on climate data is made. ChatGPT assisted with proof development, verification and manuscript preparation; AI systems are not scholarly authors.
+\begin{thebibliography}{9}
+\bibitem{ly} X. Li and C. Yang.
+Recalibrating Many Questions with Few Labels: Minimax Rates and Identification Limits.
+arXiv:2610.18488v1, 2026. Definitions 2.1--2.2, Theorem 3.2, Section 6.2 problem 3, Appendix B.
+\url{https://arxiv.org/abs/2610.18488}.
+\bibitem{hk} M. Hamers and M. Kohler.
+How well can a regression function be estimated if the distribution of the (random) design is concentrated on a finite set?
+\emph{Journal of Statistical Planning and Inference}, 123(2):377--394, 2004.
+\url{https://doi.org/10.1016/S0378-3758(03)00155-1}.
+\end{thebibliography}
+\end{document}

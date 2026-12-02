@@ -1,0 +1,9 @@
+﻿R17 v0.1, 2026-12-02 local
+Python standard-library script, seed 20261202:
+Exact atomwise risk checks: 168
+Exact staircase checks: 1448; exact one-observation chi-square checks: 5736
+Rate, block-count, saturation and testing-constant checks: 20000
+Exact unequal-mass ordered partition checks: 500
+All checks passed in Linux and independently reproduced on Windows.
+The rate checks use floating-point inequalities with tolerances. All other listed checks use exact rational arithmetic. These are corroborative cases, not a formal proof; see main.tex for the analytic argument.
+
