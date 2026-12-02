@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this research note and accompanying verification code."
+title: "Sharp compound recalibration rates on balanced atomic output grids"
+type: software
+version: "0.1"
+date-released: 2026-12-02
+authors:
+  - family-names: Zhang
+    given-names: Jingkun
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+    affiliation: Independent Researcher
+repository-code: "https://github.com/kiritozjk/atomic-grid-compound-recalibration-rates"
+abstract: "We establish the sharp support-size order for Li and Yang (2026), Section 6.2 problem 3, in their fixed-effects model on balanced finite output grids and in the worst case over laws with L atoms. The pooled term is min(L/(mn),(mn)^(-2/3)); local variation is capped at L/n. For arbitrary atomic laws we prove mass-sensitive upper and effective-dimension lower bounds. Identical support sizes can yield minimax rates differing by a factor of order (mn)^(1/3). Exact law-specific rates for general unbalanced designs and unknown-radius adaptation remain open here. No external peer review, empirical validation or certified global priority is claimed."
