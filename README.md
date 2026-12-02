@@ -12,3 +12,11 @@ Source problem: X. Li and C. Yang, *Recalibrating Many Questions with Few Labels
 - SHA256SUMS: payload hashes, excluding itself and ZIP.
 
 The minimax estimator is allowed to use the design and class radii. The finite checks are not a universal proof. ChatGPT assisted with proof development, verification and manuscript preparation; AI systems are not scholarly authors. Original scholarly text CC BY 4.0; original code MIT, to the extent of rights held.
+
+## Published archive (2026-12-01)
+
+- Version DOI: [10.5281/zenodo.24735666](https://doi.org/10.5281/zenodo.24735666)
+- Concept DOI: 10.5281/zenodo.24735665
+- [GitHub v0.1](https://github.com/kiritozjk/atomic-grid-compound-recalibration-rates/releases/tag/v0.1), immutable commit `98b9542961608e8a4e0f39d127a2c2cf7e9dced6`.
+- Actual Zenodo ZIP: 175409 bytes; MD5 `76b4b58307f00ca5dfc371b9452fa207`; SHA256 `61a2bf28e93df5d9ff8e1101b03dfa567d5ca0f5a2f15862b4f2221247328b8c`; 12/12 exact tagged blob matches. No missing, extra or changed files.
+- Post-release DOI entry only; tagged README and SHA256SUMS unchanged.
